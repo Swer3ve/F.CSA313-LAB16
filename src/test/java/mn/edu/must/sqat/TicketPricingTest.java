@@ -123,4 +123,20 @@ class TicketPricingTest {
     void finalPriceInvalidInputThrows(int age, int groupSize) {
         assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, false, groupSize));
     }
+
+    // ---- Хэсэг 4: PIT 100% байсан ч бүлгийн хөнгөлөлт бүх насны ангид шалгагдаагүй байв ----
+
+    @ParameterizedTest(name = "finalPrice({0}, {1}, 10) = {2}")
+    @DisplayName("Бүлгийн хөнгөлөлт бүх насны ангид, нэмэгдлийн дараа")
+    @CsvSource({
+        "0, false, 0",
+        "12, false, 4250",
+        "70, false, 3400",
+        "3, true, 0",
+        "12, true, 5100",
+        "120, true, 4080"
+    })
+    void groupDiscountForEveryAgeClass(int age, boolean weekend, int expected) {
+        assertEquals(expected, tp.finalPrice(age, weekend, 10));
+    }
 }
